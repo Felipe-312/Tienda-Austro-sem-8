@@ -1,0 +1,111 @@
+---
+const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+
+const enlaces = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Productos", href: "/productos" },
+  { texto: "Nosotros", href: "/nosotros" },
+];
+---
+
+<header class="encabezado">
+  <div class="barra">
+    <a class="marca" href="/">
+      <img src="/favicon.svg" alt="Logo Tienda Austro" />
+      <span>Tienda Austro</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="menu">
+        {enlaces.map((enlace) => (
+          <li>
+            <a
+              href={enlace.href}
+              class={rutaActual === enlace.href ? "activo" : ""}
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    background: #171717;
+    border-radius: 16px;
+    margin: 16px auto 0;
+    max-width: 1500px;
+    padding: 12px 35px;
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: bold;
+  }
+
+  .marca img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+  }
+
+  .menu a:hover,
+  .menu a.activo {
+    background: #e8490b;
+  }
+
+  @media (max-width: 600px) {
+    .encabezado {
+      padding: 12px;
+    }
+
+    .marca {
+      font-size: 19px;
+      gap: 7px;
+    }
+
+    .marca img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .menu {
+      gap: 4px;
+    }
+
+    .menu a {
+      padding: 8px;
+      font-size: 12px;
+    }
+  }
+</style>

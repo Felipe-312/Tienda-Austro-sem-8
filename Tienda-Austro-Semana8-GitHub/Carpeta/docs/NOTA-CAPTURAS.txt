@@ -1,0 +1,10 @@
+IMPORTANTE: el PDF incluye el análisis textual y la guía de zonas, pero todavía debes insertar las capturas reales exigidas por el profesor.
+
+Para completarlas:
+1. Abre https://www.deprati.com.ec/decoracion/c/0502 y toma una captura de la página de catálogo.
+2. Abre https://www.ikea.com/es/es/cat/productos-products/ y toma una captura de la página de productos.
+3. En cada captura marca con cuadros y flechas: encabezado, menú, grilla/listado, tarjeta de producto y pie de página. Si el pie no cabe, toma una segunda captura desplazándote hasta el final.
+4. Inserta las capturas en el PDF, en las páginas 2 y 3, y guarda el archivo con el nombre analisis-semana8.pdf.
+5. Si la página muestra contenido diferente, usa la captura real que te aparezca y ajusta el análisis.
+
+No se han inventado capturas de las tiendas ni se afirma que el código CSS interno se haya comprobado con F12. Las asignaciones Grid/Flexbox del análisis son inferencias visuales que se deben verificar en el navegador.

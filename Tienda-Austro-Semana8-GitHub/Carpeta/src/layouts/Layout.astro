@@ -1,0 +1,70 @@
+---
+import Header from "../components/Header.astro";
+
+const {
+  titulo,
+  descripcion = "Artesanías de Cuenca y del Austro ecuatoriano"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{titulo} | Tienda Austro</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="contenedor">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
+
+      <p>
+        © {new Date().getFullYear()} Tienda Austro ·
+        Proyecto académico de Diseño Web
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #faf8f4;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .contenedor {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    min-height: 75vh;
+  }
+
+  .pie {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+    background: #171717;
+    color: white;
+    font-size: 14px;
+  }
+
+  .pie p {
+    margin: 7px;
+  }
+</style>

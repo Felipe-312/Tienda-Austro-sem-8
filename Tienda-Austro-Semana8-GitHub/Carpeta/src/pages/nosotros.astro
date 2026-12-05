@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout titulo="Nosotros" descripcion="Conoce la historia y propósito de Tienda Austro">
+  <section class="intro">
+    <span class="sobrelinea">CONOCE NUESTRA TIENDA</span>
+    <h1>Sobre Tienda Austro</h1>
+    <p>Tienda Austro es un proyecto académico que busca mostrar la riqueza artesanal y cultural de Cuenca y de la región austral del Ecuador.</p>
+  </section>
+
+  <section class="contenido">
+    <div>
+      <h2>Nuestra idea</h2>
+      <p>Queremos reunir en un solo lugar productos inspirados en las tradiciones del Austro, como textiles, cerámica, joyería y accesorios. La tienda presenta artículos que representan el talento y la creatividad de los artesanos de nuestra región.</p>
+      <p>Este proyecto también permite aplicar conocimientos de diseño web, organización de contenidos y desarrollo de páginas con Astro.</p>
+    </div>
+    <div class="imagen">
+      <img src="/img/jarron.svg" alt="Jarrón artesanal de cerámica" />
+    </div>
+  </section>
+
+  <section class="valores">
+    <h2>Lo que representa nuestra tienda</h2>
+    <div class="beneficios">
+      <Beneficio icono="🤝" titulo="Apoyo local" texto="Damos visibilidad a productos inspirados en el trabajo artesanal de nuestra región." />
+      <Beneficio icono="🎨" titulo="Cultura" texto="Valoramos los diseños, materiales y técnicas que forman parte de nuestra identidad." />
+      <Beneficio icono="💻" titulo="Innovación" texto="Utilizamos herramientas digitales para presentar los productos de forma clara y ordenada." />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro { background:#f0e7da; text-align:center; padding:55px 25px; border-radius:0 0 22px 22px; }
+  .sobrelinea { color:#b43b16; font-size:12px; font-weight:bold; letter-spacing:2px; }
+  h1 { font-size:clamp(36px,5vw,54px); margin:12px 0; color:#171717; }
+  .intro p { max-width:760px; margin:0 auto; color:#555; font-size:18px; line-height:1.6; }
+  .contenido { max-width:1150px; margin:0 auto; padding:55px 25px 20px; display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+  h2 { color:#171717; font-size:30px; }
+  .contenido p { color:#555; line-height:1.7; font-size:17px; }
+  .imagen { background:#fffdf9; border-radius:20px; padding:20px; }
+  .imagen img { width:100%; height:230px; object-fit:contain; }
+  .valores { max-width:1250px; margin:0 auto; padding:25px; text-align:center; }
+  .beneficios { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:25px; }
+  @media(max-width:700px) { .contenido { grid-template-columns:1fr; } .beneficios { grid-template-columns:1fr; } }
+</style>

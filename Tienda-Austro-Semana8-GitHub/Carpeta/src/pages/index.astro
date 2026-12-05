@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+const destacados = productos.filter((producto) => producto.destacado).slice(0, 3);
+---
+
+<Layout titulo="Inicio" descripcion="Artesanías y productos hechos por manos del Austro ecuatoriano">
+  <section class="hero">
+    <div class="hero-texto">
+      <span class="sobrelinea">ARTESANÍA Y CULTURA DEL AUSTRO</span>
+      <h1>Tradición que se lleva a casa</h1>
+      <p>Descubre productos elaborados por artesanos de nuestra región. Cada pieza representa creatividad, identidad y trabajo hecho a mano.</p>
+      <a class="boton" href="/productos">Explorar productos</a>
+    </div>
+    <div class="hero-imagen">
+      <img src="/img/poncho.svg" alt="Producto textil artesanal del Austro" />
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="encabezado-seccion">
+      <span class="sobrelinea">¿POR QUÉ ELEGIRNOS?</span>
+      <h2>Lo que nos hace especiales</h2>
+    </div>
+    <div class="beneficios">
+      <Beneficio icono="🧵" titulo="Hecho a mano" texto="Productos elaborados con dedicación y técnicas artesanales." />
+      <Beneficio icono="🏔️" titulo="Identidad local" texto="Inspirados en la cultura y las tradiciones del Austro ecuatoriano." />
+      <Beneficio icono="📦" titulo="Atención cercana" texto="Una tienda pensada para acercar la artesanía a nuestra comunidad." />
+    </div>
+  </section>
+
+  <section class="seccion destacados">
+    <div class="encabezado-seccion">
+      <span class="sobrelinea">SELECCIÓN DE LA TIENDA</span>
+      <h2>Productos destacados</h2>
+    </div>
+    <div class="grilla">
+      {destacados.map((producto) => <ProductCard {...producto} />)}
+    </div>
+    <a class="ver-todos" href="/productos">Ver todo el catálogo →</a>
+  </section>
+</Layout>
+
+<style>
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:35px; padding:65px 7%; background:#f0e7da; border-radius:0 0 24px 24px; }
+  .sobrelinea { color:#b43b16; font-size:12px; font-weight:bold; letter-spacing:2px; }
+  h1 { max-width:600px; margin:15px 0; color:#171717; font-size:clamp(38px,5vw,64px); line-height:1.05; }
+  .hero-texto p { max-width:550px; color:#555; font-size:18px; line-height:1.6; margin-bottom:28px; }
+  .boton { display:inline-block; background:#e8490b; color:white; text-decoration:none; padding:14px 25px; border-radius:28px; font-weight:bold; }
+  .hero-imagen { background:#fffdf9; border-radius:24px; padding:20px; }
+  .hero-imagen img { display:block; width:100%; height:270px; object-fit:contain; }
+  .seccion { max-width:1320px; margin:0 auto; padding:55px 25px 20px; }
+  .encabezado-seccion { text-align:center; margin-bottom:25px; }
+  h2 { margin:8px 0; font-size:34px; color:#171717; }
+  .beneficios { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+  .grilla { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+  .ver-todos { display:block; width:fit-content; margin:28px auto 0; color:#b43b16; font-weight:bold; text-decoration:none; }
+  @media(max-width:750px) { .hero { grid-template-columns:1fr; padding:40px 7%; } .hero-imagen img { height:190px; } .beneficios,.grilla { grid-template-columns:1fr; } h2 { font-size:28px; } }
+</style>
