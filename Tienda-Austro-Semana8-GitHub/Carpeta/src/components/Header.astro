@@ -1,17 +1,18 @@
 ---
-const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const base = import.meta.env.BASE_URL;
+const rutaActual = Astro.url.pathname;
 
 const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Productos", href: "/productos" },
-  { texto: "Nosotros", href: "/nosotros" },
+  { texto: "Inicio", href: base },
+  { texto: "Productos", href: `${base}productos/` },
+  { texto: "Nosotros", href: `${base}nosotros/` },
 ];
 ---
 
 <header class="encabezado">
   <div class="barra">
-    <a class="marca" href="/">
-      <img src="/favicon.svg" alt="Logo Tienda Austro" />
+    <a class="marca" href={base}>
+      <img src={`${base}favicon.svg`}" alt="Logo Tienda Austro" />
       <span>Tienda Austro</span>
     </a>
 
