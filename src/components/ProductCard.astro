@@ -1,0 +1,108 @@
+---
+const { nombre, categoria, precio, imagen, descripcion } = Astro.props;
+
+const precioTexto = `$${precio.toFixed(2)}`;
+---
+
+<article class="tarjeta">
+  <img
+    src={imagen}
+    alt={nombre}
+    width="400"
+    height="300"
+    loading="lazy"
+  />
+
+  <div class="cuerpo">
+    <span class="etiqueta">{categoria}</span>
+
+    <h3>{nombre}</h3>
+
+    <p class="descripcion">{descripcion}</p>
+
+    <div class="pie-tarjeta">
+      <strong class="precio">{precioTexto}</strong>
+
+      <button class="boton" type="button">
+        Agregar
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .tarjeta {
+    background: #fffdf9;
+    border: 1px solid #e5ded5;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px #00000008;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tarjeta img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cuerpo {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .etiqueta {
+    background: #ffe4bd;
+    color: #713b16;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    width: fit-content;
+  }
+
+  h3 {
+    font-size: 21px;
+    margin: 9px 0 5px;
+    color: #171717;
+  }
+
+  .descripcion {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+
+  .pie-tarjeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .precio {
+    color: #b52d19;
+    font-size: 25px;
+  }
+
+  .boton {
+    background: #e8490b;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 23px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .boton:hover {
+    background: #bd3509;
+  }
+</style>

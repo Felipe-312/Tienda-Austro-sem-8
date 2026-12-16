@@ -1,0 +1,104 @@
+---
+const base = import.meta.env.BASE_URL;
+const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const enlaces = [
+  { texto: 'Inicio', href: base },
+  { texto: 'Productos', href: `${base}productos/` },
+  { texto: 'Nosotros', href: `${base}nosotros/` },
+  { texto: 'Contacto', href: `${base}contacto/` },
+];
+
+const normalizarRuta = (ruta) => ruta.replace(/\/+$/, '') || '/';
+---
+
+<header class="encabezado">
+  <div class="barra">
+    <a class="marca" href={base}>
+      <img src={`${base}favicon.svg`} alt="Logo Tienda Austro" />
+      <span>Tienda Austro</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="menu">
+        {enlaces.map((enlace) => (
+          <li>
+            <a
+              href={enlace.href}
+              class={rutaActual === normalizarRuta(enlace.href) ? 'activo' : ''}
+              aria-current={rutaActual === normalizarRuta(enlace.href) ? 'page' : undefined}
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    background: #171717;
+    border-radius: 16px;
+    margin: 16px auto 0;
+    max-width: 1500px;
+    padding: 12px 28px;
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+  }
+
+  .marca img { width: 42px; height: 42px; }
+
+  nav { min-width: 0; }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  .menu a:hover,
+  .menu a.activo { background: #e8490b; }
+
+  @media (max-width: 650px) {
+    .encabezado { margin: 8px; padding: 13px; }
+    .barra { justify-content: center; }
+    .marca { justify-content: center; font-size: 21px; }
+    .marca img { width: 32px; height: 32px; }
+    nav { width: 100%; }
+    .menu { justify-content: center; gap: 5px; }
+    .menu a { padding: 8px 10px; font-size: 13px; }
+  }
+</style>

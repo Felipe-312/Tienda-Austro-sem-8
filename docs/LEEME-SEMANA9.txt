@@ -1,0 +1,18 @@
+SEMANA 9 - TIENDA AUSTRO
+
+El archivo de proyecto actualizado contiene:
+- src/components/secciones/Artesanos.astro
+- src/pages/contacto.astro
+- Header actualizado con enlace Contacto
+- Inicio actualizado para mostrar Nuestros artesanos
+- Configuración de rutas compatible con GitHub Pages y Vercel
+
+Para GitHub Pages, el flujo de trabajo se encuentra en .github/workflows/deploy.yml y usa la ruta del proyecto dentro del repositorio.
+
+Antes de entregar el PDF:
+1. Ejecuta npm run build y toma una captura real sin errores.
+2. Captura el código de Artesanos.astro, contacto.astro y Header.astro.
+3. Captura las páginas Inicio y Contacto en el navegador.
+4. Captura Contacto en modo dispositivo desde las herramientas de desarrollador.
+5. Captura el último commit y el despliegue público.
+6. La rúbrica solicita Vercel. El sitio actual de referencia está en GitHub Pages; configura Vercel o consulta al docente si acepta el enlace alternativo.
