@@ -1,70 +1,133 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ProductCard from "../components/ProductCard.astro";
-import { productos } from "../data/productos.js";
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productos } from '../data/productos.js';
+
+const categorias = [...new Set(productos.map((producto) => producto.categoria))];
+const slugCategoria = (categoria) =>
+  categoria
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-');
+
+const grupos = categorias.map((categoria) => ({
+  nombre: categoria,
+  id: slugCategoria(categoria),
+  productos: productos.filter((producto) => producto.categoria === categoria),
+}));
 ---
 
 <Layout
   titulo="Productos"
-  descripcion="Catálogo completo de artesanías de Tienda Austro"
+  descripcion="Catálogo de artesanías del Austro organizado por categorías"
 >
-  <section class="catalogo">
-    <h1>Catálogo</h1>
+  <section class="encabezado-catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
+    <span class="sobrelinea">ARTESANÍA DEL AUSTRO ECUATORIANO</span>
+    <h1 id="titulo-catalogo">Nuestro catálogo</h1>
+    <p>Explora los productos por categoría y descubre piezas inspiradas en los oficios de nuestra región.</p>
+    <span class="contador">{productos.length} productos disponibles en {categorias.length} categorías</span>
+  </section>
 
-    <p class="contador">
-      Mostrando {productos.length} productos
-    </p>
+  <div class="layout-catalogo">
+    <aside class="aside-categorias" aria-labelledby="titulo-categorias">
+      <h2 id="titulo-categorias">Categorías</h2>
+      <nav aria-label="Navegación por categorías">
+        <ul>
+          <li><a class="enlace-categoria todas" href="#catalogo">Ver catálogo completo</a></li>
+          {grupos.map((grupo) => (
+            <li>
+              <a class="enlace-categoria" href={`#${grupo.id}`}>
+                <span>{grupo.nombre}</span>
+                <span class="cantidad">{grupo.productos.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="nota-aside">Selecciona una categoría para ir directamente a sus productos.</p>
+    </aside>
 
-    <div class="grilla">
-      {productos.map((producto) => (
-        <ProductCard {...producto} />
+    <div class="contenido-catalogo">
+      {grupos.map((grupo) => (
+        <section class="grupo-categoria" id={grupo.id} aria-labelledby={`titulo-${grupo.id}`}>
+          <div class="encabezado-grupo">
+            <div>
+              <span class="sobrelinea">COLECCIÓN</span>
+              <h2 id={`titulo-${grupo.id}`}>{grupo.nombre}</h2>
+            </div>
+            <span class="cantidad-grupo">{grupo.productos.length} {grupo.productos.length === 1 ? 'producto' : 'productos'}</span>
+          </div>
+          <div class="grilla">
+            {grupo.productos.map((producto) => <ProductCard {...producto} />)}
+          </div>
+        </section>
       ))}
     </div>
-  </section>
+  </div>
 </Layout>
 
 <style>
-  .catalogo {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 15px 20px 40px;
-  }
-
-  h1 {
+  .encabezado-catalogo {
+    padding: 48px 24px 30px;
     text-align: center;
-    font-size: 52px;
-    color: #171717;
-    margin: 5px 0 0;
+    background: #f0e7da;
   }
 
-  .contador {
-    text-align: center;
-    font-size: 20px;
-    color: #666;
-    margin: 0 0 20px;
-  }
+  .sobrelinea { color: #b43b16; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+  h1 { color: #171717; font-size: clamp(36px, 5vw, 52px); margin: 9px 0; }
+  .encabezado-catalogo p { max-width: 680px; margin: 0 auto 12px; color: #555; line-height: 1.6; }
+  .contador { display: inline-block; margin-top: 8px; color: #713b16; font-weight: bold; font-size: 14px; }
 
-  .grilla {
+  .layout-catalogo {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 20px;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px 45px;
+    align-items: start;
   }
 
-  @media (max-width: 850px) {
-    .grilla {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
+  .aside-categorias {
+    position: sticky;
+    top: 18px;
+    min-width: 0;
+    padding: 22px 18px;
+    border: 1px solid #e5ded5;
+    border-radius: 16px;
+    background: #fffdf9;
   }
 
-  @media (max-width: 550px) {
-    h1 {
-      font-size: 36px;
-    }
+  .aside-categorias h2 { margin: 0 0 15px; color: #171717; font-size: 21px; }
+  .aside-categorias ul { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; }
+  .enlace-categoria {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 11px; border-radius: 9px; color: #44382e; text-decoration: none;
+    font-size: 14px; font-weight: bold;
+  }
+  .enlace-categoria:hover, .enlace-categoria:focus-visible { background: #ffe4bd; color: #713b16; outline: none; }
+  .enlace-categoria.todas { background: #f5eee5; color: #9f3716; }
+  .cantidad { min-width: 23px; padding: 3px 6px; border-radius: 20px; background: #f0e7da; text-align: center; font-size: 12px; }
+  .nota-aside { margin: 15px 0 0; color: #777; font-size: 12px; line-height: 1.5; }
 
-    .grilla {
-      grid-template-columns: 1fr;
-    }
+  .contenido-catalogo { min-width: 0; }
+  .grupo-categoria { scroll-margin-top: 20px; margin-bottom: 42px; }
+  .encabezado-grupo { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 17px; border-bottom: 1px solid #e5ded5; padding-bottom: 12px; }
+  .encabezado-grupo h2 { margin: 5px 0 0; color: #171717; font-size: 29px; }
+  .cantidad-grupo { color: #777; font-size: 13px; white-space: nowrap; }
+  .grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+  @media (max-width: 1000px) {
+    .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    .layout-catalogo { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 14px 35px; }
+    .aside-categorias { position: static; }
+    .aside-categorias ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .enlace-categoria { min-width: 0; }
+    .grilla { grid-template-columns: minmax(0, 1fr); }
+    .encabezado-grupo h2 { font-size: 25px; }
   }
 </style>
