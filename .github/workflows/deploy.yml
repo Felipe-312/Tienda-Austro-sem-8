@@ -1,5 +1,4 @@
 
-
 name: Deploy Astro to GitHub Pages
 
 on:
@@ -30,14 +29,16 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        working-directory: ./Tienda_Austro_Semana10_Proyecto
 
       - name: Build
         run: npm run build
+        working-directory: ./Tienda_Austro_Semana10_Proyecto
 
       - name: Upload
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ./Tienda_Austro_Semana10_Proyecto/dist
 
   deploy:
     environment:
