@@ -1,0 +1,35 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>{titulo} | Tienda Austro</title>
+  </head>
+  <body>
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" class="contenedor" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  * { box-sizing:border-box; }
+  html, body { width:100%; max-width:100%; margin:0; }
+  body { background:#faf8f4; color:#222; font-family:Arial,Helvetica,sans-serif; overflow-x:hidden; }
+  img { max-width:100%; }
+  .contenedor { width:100%; max-width:1500px; margin:0 auto; min-height:65vh; min-width:0; }
+  .saltar-contenido { position:absolute; left:12px; top:-60px; z-index:1000; padding:10px 14px; background:#fff; color:#171717; border:2px solid #e8490b; border-radius:8px; }
+  .saltar-contenido:focus { top:12px; }
+</style>

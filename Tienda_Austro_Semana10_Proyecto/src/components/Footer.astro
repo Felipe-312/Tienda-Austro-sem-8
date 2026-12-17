@@ -1,0 +1,37 @@
+---
+import { menuPrincipal, urlSitio } from "../data/navegacion.js";
+import { categorias, crearSlug } from "../data/productos.js";
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="columnas">
+    <section>
+      <h2>Tienda</h2>
+      <ul>{menuPrincipal.map((enlace) => <li><a href={urlSitio(enlace.href)}>{enlace.texto}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>Categorías</h2>
+      <ul>{categorias.map((categoria) => <li><a href={urlSitio(`/categoria/${crearSlug(categoria)}`)}>{categoria}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>Información</h2>
+      <p>Cuenca, Azuay, Ecuador</p>
+      <p>Lunes a viernes · 09:00 a 17:00</p>
+      <p><a href={urlSitio("/contacto")}>Contáctanos</a></p>
+      <p>Proyecto académico de Diseño Web.</p>
+    </section>
+  </div>
+  <p class="legal">© {anio} Tienda Austro · Precios en dólares · IVA referencial incluido.</p>
+</footer>
+
+<style>
+  .pie { margin-top:42px; padding:35px 24px 18px; background:#171717; color:#fff; }
+  .columnas { max-width:1250px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:28px; }
+  h2 { margin:0 0 12px; color:#f0d6b2; font-size:1.1rem; }
+  ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+  a { color:#fff; text-decoration:none; }
+  a:hover { text-decoration:underline; color:#ffd49d; }
+  p { line-height:1.55; margin:7px 0; }
+  .legal { max-width:1250px; margin:25px auto 0; padding-top:15px; border-top:1px solid #444; color:#ddd; font-size:.85rem; text-align:center; }
+</style>

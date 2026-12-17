@@ -1,0 +1,29 @@
+---
+import { categorias, crearSlug } from "../data/productos.js";
+import { urlSitio } from "../data/navegacion.js";
+const { activa = "" } = Astro.props;
+---
+
+<aside class="sidebar" aria-labelledby="titulo-sidebar">
+  <h2 id="titulo-sidebar">Categorías</h2>
+  <nav aria-label="Categorías del catálogo">
+    <ul>
+      <li><a class:list={["enlace", !activa && "activo"]} href={urlSitio("/productos")}>Todas las categorías</a></li>
+      {categorias.map((categoria) => {
+        const slug = crearSlug(categoria);
+        const esActual = slug === activa;
+        return (
+          <li><a class:list={["enlace", esActual && "activo"]} href={urlSitio(`/categoria/${slug}`)} aria-current={esActual ? "page" : undefined}>{categoria}</a></li>
+        );
+      })}
+    </ul>
+  </nav>
+</aside>
+
+<style>
+  .sidebar { min-width:0; padding:20px 17px; border:1px solid #e5ded5; border-radius:15px; background:#fffdf9; }
+  h2 { margin:0 0 13px; color:#171717; font-size:1.2rem; }
+  ul { list-style:none; display:grid; gap:6px; padding:0; margin:0; }
+  .enlace { display:block; padding:10px 12px; border-radius:9px; color:#44382e; text-decoration:none; font-weight:700; font-size:.92rem; }
+  .enlace:hover, .enlace.activo { background:#ffe4bd; color:#713b16; }
+</style>

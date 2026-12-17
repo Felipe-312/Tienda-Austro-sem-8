@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+import Categorias from "../../components/secciones/Categorias.astro";
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: { slug: crearSlug(categoria) },
+    props: { categoria },
+  }));
+}
+
+const { categoria } = Astro.props;
+const slugActual = crearSlug(categoria);
+const deEstaCategoria = productos.filter((producto) => producto.categoria === categoria);
+---
+
+<Layout titulo={categoria} descripcion={`Productos de la categoría ${categoria} en Tienda Austro`}>
+  <div class="pagina-categoria">
+    <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos", href: "/productos" }, { texto: categoria }]} />
+    <header class="intro"><span>CATÁLOGO POR CATEGORÍA</span><h1>{categoria}</h1><p>{deEstaCategoria.length} {deEstaCategoria.length === 1 ? "producto disponible" : "productos disponibles"} en esta categoría.</p></header>
+    <Categorias actual={slugActual} />
+    <div class="contenido-grid">
+      <Sidebar activa={slugActual} />
+      <section aria-labelledby="titulo-productos">
+        <h2 id="titulo-productos">Productos de {categoria}</h2>
+        <div class="grilla">{deEstaCategoria.map((producto) => <ProductCard {...producto} />)}</div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pagina-categoria { padding:24px; min-width:0; }
+  .intro { text-align:center; padding:34px 18px; margin-bottom:22px; background:#f0e7da; border-radius:17px; }
+  .intro span { color:#b43b16; font-size:.78rem; font-weight:800; letter-spacing:1.5px; }
+  h1 { margin:8px 0; font-size:clamp(2rem,5vw,3rem); color:#171717; }
+  .intro p { margin:0; color:#555; }
+  .contenido-grid { display:grid; grid-template-columns:235px minmax(0,1fr); gap:24px; }
+  .contenido-grid > section { min-width:0; }
+  h2 { color:#171717; margin:0 0 16px; }
+  .grilla { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  @media(max-width:1050px) { .grilla { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:760px) { .pagina-categoria { padding:18px 13px; } .contenido-grid { grid-template-columns:minmax(0,1fr); } .grilla { grid-template-columns:minmax(0,1fr); } }
+</style>

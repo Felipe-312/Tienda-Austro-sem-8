@@ -1,0 +1,22 @@
+SEMANA 9 - TIENDA AUSTRO
+
+Esta versión coloca el proyecto Astro directamente en la raíz del repositorio.
+
+Estructura de las páginas:
+- Inicio: el Layout contiene header, nav, main y footer. Dentro del inicio hay secciones de presentación, beneficios, artesanos y productos destacados.
+- Catálogo: incluye un aside con enlaces de categorías y secciones separadas por categoría. Cada producto se representa con el componente ProductCard, que utiliza article.
+- Contacto: incluye las secciones Escríbenos y Preguntas frecuentes, además de un aside con horario, ubicación y redes. En móvil se organiza en una sola columna.
+
+Los wireframes de la actividad son planos de diseño que se colocan en el PDF de entrega; no son imágenes que deban aparecer dentro de la tienda publicada. La página web debe implementar la estructura que muestran.
+
+Para ejecutar localmente:
+1. Usa Node.js 22.23.4 o superior.
+2. Abre la terminal en esta carpeta.
+3. Ejecuta npm ci (o npm install si no tienes package-lock compatible).
+4. Ejecuta npm run dev para revisar.
+5. Ejecuta npm run build para comprobar la compilación.
+
+Publicación actual de referencia:
+https://felipe-312.github.io/Tienda-Austro-sem-8/
+
+La rúbrica de Semana 9 solicita Vercel. GitHub Pages no equivale a Vercel; debes configurar Vercel o consultar al docente si acepta la alternativa.

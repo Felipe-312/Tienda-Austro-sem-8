@@ -1,0 +1,56 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Migas from "../components/Migas.astro";
+import Categorias from "../components/secciones/Categorias.astro";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+
+const grupos = categorias.map((categoria) => ({
+  nombre: categoria,
+  slug: crearSlug(categoria),
+  productos: productos.filter((producto) => producto.categoria === categoria),
+}));
+---
+
+<Layout titulo="Productos" descripcion="Catálogo de artesanías de Tienda Austro organizado por categorías">
+  <div class="pagina-catalogo">
+    <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
+    <header class="intro">
+      <span>ARTESANÍA DEL AUSTRO ECUATORIANO</span>
+      <h1>Nuestro catálogo</h1>
+      <p>Explora nuestros productos y descubre piezas inspiradas en los oficios de nuestra región.</p>
+      <strong>{productos.length} productos · {categorias.length} categorías</strong>
+    </header>
+    <div class="catalogo-grid">
+      <Sidebar />
+      <div class="contenido">
+        <Categorias />
+        {grupos.map((grupo) => (
+          <section class="grupo" id={grupo.slug} aria-labelledby={`titulo-${grupo.slug}`}>
+            <div class="titulo-grupo"><h2 id={`titulo-${grupo.slug}`}>{grupo.nombre}</h2><span>{grupo.productos.length} {grupo.productos.length === 1 ? "producto" : "productos"}</span></div>
+            <div class="grilla">{grupo.productos.map((producto) => <ProductCard {...producto} />)}</div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pagina-catalogo { padding:24px; min-width:0; }
+  .intro { text-align:center; background:#f0e7da; border-radius:18px; padding:38px 18px; margin-bottom:28px; }
+  .intro > span { color:#b43b16; letter-spacing:1.5px; font-size:.78rem; font-weight:800; }
+  h1 { margin:8px 0; color:#171717; font-size:clamp(2rem,5vw,3rem); }
+  .intro p { color:#555; line-height:1.55; }
+  .intro strong { color:#713b16; }
+  .catalogo-grid { display:grid; grid-template-columns:235px minmax(0,1fr); gap:25px; align-items:start; }
+  .contenido { min-width:0; }
+  .grupo { margin-bottom:40px; scroll-margin-top:20px; }
+  .titulo-grupo { display:flex; justify-content:space-between; align-items:end; gap:10px; border-bottom:1px solid #e5ded5; margin-bottom:16px; }
+  h2 { color:#171717; font-size:1.6rem; margin:0 0 10px; }
+  .titulo-grupo span { color:#6d6258; font-size:.85rem; padding-bottom:12px; }
+  .grilla { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  @media(max-width:1050px) { .grilla { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:760px) { .pagina-catalogo { padding:18px 13px; } .catalogo-grid { grid-template-columns:minmax(0,1fr); } .grilla { grid-template-columns:minmax(0,1fr); } }
+</style>
