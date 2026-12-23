@@ -1,0 +1,69 @@
+TIENDA AUSTRO - SEMANA 10 (AMPLIACION)
+
+ESTRUCTURA DEL PROYECTO
+Este proyecto está preparado para colocarse directamente en la RAIZ del repositorio GitHub.
+La raíz debe contener las carpetas .github, docs, public, src y los archivos package.json,
+package-lock.json, astro.config.mjs, tsconfig.json y vercel.json.
+
+NO copies la carpeta contenedora como subcarpeta adicional. Abre esta carpeta del proyecto y
+sube su CONTENIDO a la raíz del repositorio. No subas node_modules ni archivos dist generados.
+
+ARCHIVOS NUEVOS IMPORTANTES
+- src/data/artesanos.js
+- src/pages/artesano/[slug].astro
+
+ARCHIVOS MODIFICADOS IMPORTANTES
+- src/data/navegacion.js
+- src/data/productos.js (incluye productos con ID 10 y 11)
+- src/components/Header.astro
+- src/components/Footer.astro
+- src/components/ProductCard.astro
+- src/components/Migas.astro
+- src/components/Sidebar.astro
+- src/components/secciones/Artesanos.astro
+- src/components/secciones/Categorias.astro
+- src/pages/index.astro
+- src/pages/productos.astro
+- src/pages/producto/[id].astro
+- src/pages/categoria/[slug].astro
+- src/pages/contacto.astro
+- src/pages/nosotros.astro
+- src/pages/mapa-del-sitio.astro
+- src/pages/404.astro
+- src/layouts/Layout.astro
+- astro.config.mjs
+- .github/workflows/deploy.yml
+- vercel.json
+
+PASOS PARA SUBIR DESDE LA WEB DE GITHUB
+1. Descomprime el ZIP.
+2. Abre la carpeta del proyecto descomprimida.
+3. Selecciona el contenido interior (no la carpeta contenedora).
+4. En GitHub, abre tu repositorio y confirma que estás en la pestaña Code, en la raíz.
+5. Pulsa Add file > Upload files.
+6. Arrastra el contenido seleccionado a GitHub.
+7. Revisa que src, public y package.json aparezcan directamente en la raíz, no dentro de
+   una carpeta duplicada.
+8. Pulsa Commit changes y confirma.
+9. Ve a Actions y abre la ejecución más reciente.
+
+PRUEBAS LOCALES
+Requiere Node.js 22.23.4 o posterior.
+En la terminal abierta en la raíz del proyecto:
+  npm ci
+  npm run build
+  npm run dev
+
+RUTAS QUE DEBES PROBAR
+  /                         Inicio
+  /productos/               Catálogo
+  /producto/10/             Producto nuevo 10
+  /producto/11/             Producto nuevo 11
+  /categoria/joyeria/       Categoría de ejemplo
+  /artesano/taller-textil-del-austro/  Página individual de artesano
+  /mapa-del-sitio/          Mapa del sitio
+  /producto/99/             Página 404
+
+NOTA
+El ZIP contiene los fuentes y la configuración. La compilación debe verificarse con npm run build
+usando Node.js 22.23.4 o posterior antes de presentar la captura de build exitoso.

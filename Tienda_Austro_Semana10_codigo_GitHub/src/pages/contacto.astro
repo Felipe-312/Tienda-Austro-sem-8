@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Migas from '../components/Migas.astro';
+---
+
+<Layout titulo="Contacto" descripcion="Información de contacto y preguntas frecuentes de Tienda Austro">
+  <div class="pagina-contacto">
+    <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Contacto" }]} />
+    <div class="contacto-grid">
+    <section class="contacto-intro" aria-labelledby="titulo-contacto">
+      <span class="sobrelinea">ESTAMOS PARA AYUDARTE</span>
+      <h1 id="titulo-contacto">Contacto</h1>
+      <p>¿Tienes alguna consulta sobre los productos o sobre el proyecto? Revisa la información de esta página.</p>
+    </section>
+
+    <section class="contacto-escribenos" aria-labelledby="titulo-escribenos">
+      <span class="sobrelinea">COMUNICACIÓN</span>
+      <h2 id="titulo-escribenos">Escríbenos</h2>
+      <p>Este formulario forma parte de la maqueta académica. Sirve para mostrar cómo se organizaría un espacio de contacto; todavía no envía mensajes.</p>
+
+      <form class="formulario" aria-label="Formulario de contacto de demostración">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre" />
+
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" placeholder="nombre@correo.com" />
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu consulta"></textarea>
+
+        <button type="button">Enviar consulta (demostración)</button>
+      </form>
+    </section>
+
+    <section class="contacto-faq" aria-labelledby="titulo-faq">
+      <span class="sobrelinea">AYUDA</span>
+      <h2 id="titulo-faq">Preguntas frecuentes</h2>
+
+      <details>
+        <summary>¿Los productos son artesanales?</summary>
+        <p>El catálogo presenta productos inspirados en oficios y técnicas artesanales de la región austral.</p>
+      </details>
+      <details>
+        <summary>¿La tienda procesa pagos reales?</summary>
+        <p>No. Tienda Austro es un proyecto académico de presentación de productos y no procesa compras ni pagos.</p>
+      </details>
+      <details>
+        <summary>¿En qué ciudad se basa el proyecto?</summary>
+        <p>La propuesta está ambientada en Cuenca y otros lugares de la región Austro del Ecuador.</p>
+      </details>
+    </section>
+
+    <aside class="contacto-aside" aria-labelledby="titulo-informacion">
+      <span class="sobrelinea">INFORMACIÓN</span>
+      <h2 id="titulo-informacion">Atención y ubicación</h2>
+
+      <div class="dato">
+        <h3>Horario referencial</h3>
+        <p>Lunes a viernes<br />09:00 a 17:00</p>
+      </div>
+      <div class="dato">
+        <h3>Ubicación del proyecto</h3>
+        <p>Cuenca, Azuay, Ecuador</p>
+      </div>
+      <div class="dato">
+        <h3>Redes sociales</h3>
+        <p>@tiendaaustro</p>
+        <small>Nombre de usuario de ejemplo para la actividad.</small>
+      </div>
+    </aside>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pagina-contacto { max-width: 1230px; margin: 0 auto; padding: 24px 24px 0; }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(250px, 0.9fr);
+    grid-template-areas:
+      'intro aside'
+      'escribenos aside'
+      'faq aside';
+    gap: 22px;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: 30px 24px 45px;
+  }
+
+  .contacto-intro,
+  .contacto-escribenos,
+  .contacto-faq,
+  .contacto-aside {
+    min-width: 0;
+    border: 1px solid #e5ded5;
+    border-radius: 18px;
+    padding: 26px;
+  }
+
+  .contacto-intro { grid-area: intro; background: #f0e7da; text-align: center; }
+  .contacto-escribenos { grid-area: escribenos; background: #fffdf9; }
+  .contacto-faq { grid-area: faq; background: #fffdf9; }
+  .contacto-aside { grid-area: aside; align-self: start; background: #171717; color: white; }
+
+  .sobrelinea { color: #b43b16; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+  h1 { margin: 9px 0; color: #171717; font-size: clamp(36px, 5vw, 50px); }
+  h2 { color: #171717; font-size: 27px; margin: 9px 0 14px; }
+  .contacto-intro p { max-width: 650px; margin: 0 auto; color: #555; line-height: 1.6; }
+  .contacto-escribenos > p { color: #555; line-height: 1.6; }
+
+  .formulario { display: grid; gap: 9px; margin-top: 18px; }
+  .formulario label { color: #29231e; font-weight: bold; }
+  .formulario input,
+  .formulario textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cfc6bb;
+    border-radius: 9px;
+    padding: 12px;
+    font: inherit;
+    background: white;
+  }
+  .formulario textarea { resize: vertical; }
+  .formulario button {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 7px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 24px;
+    background: #e8490b;
+    color: white;
+    font-weight: bold;
+    cursor: default;
+  }
+
+  .contacto-faq details { border-top: 1px solid #e5ded5; padding: 15px 0; }
+  .contacto-faq details:last-child { padding-bottom: 0; }
+  .contacto-faq summary { color: #29231e; font-weight: bold; cursor: pointer; }
+  .contacto-faq details p { color: #5b554f; line-height: 1.55; margin-bottom: 0; }
+
+  .contacto-aside .sobrelinea { color: #ffc49e; }
+  .contacto-aside h2 { color: white; }
+  .dato { border-top: 1px solid #454545; padding: 15px 0 4px; }
+  .dato h3 { margin: 0 0 7px; color: #ffd2b8; font-size: 17px; }
+  .dato p { margin: 0; color: #f4f0ea; line-height: 1.55; overflow-wrap: anywhere; }
+  .dato small { display: block; margin-top: 5px; color: #c8c1b9; line-height: 1.4; }
+
+  @media (max-width: 760px) {
+    .contacto-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'intro'
+        'escribenos'
+        'faq'
+        'aside';
+      gap: 14px;
+      padding: 18px 0 30px;
+    }
+    .pagina-contacto { padding: 18px 13px 0; }
+    .contacto-intro,
+    .contacto-escribenos,
+    .contacto-faq,
+    .contacto-aside { padding: 20px; }
+    h2 { font-size: 24px; }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal, urlSitio } from "../data/navegacion.js";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+import { artesanos } from "../data/artesanos.js";
+---
+
+<Layout titulo="Mapa del sitio" descripcion="Mapa de navegación de Tienda Austro">
+  <div class="pagina-mapa">
+    <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
+    <header class="intro"><span>NAVEGACIÓN</span><h1>Mapa del sitio</h1><p>Encuentra las páginas, categorías y productos de Tienda Austro.</p></header>
+    <section class="mapa" aria-label="Estructura de páginas">
+      <h2>Páginas principales</h2>
+      <ul class="lista-principal">
+        {menuPrincipal.map((enlace) => <li><a href={urlSitio(enlace.href)}>{enlace.texto}</a></li>)}
+      </ul>
+      <h2>Productos y categorías</h2>
+      <ul class="categorias">
+        {categorias.map((categoria) => {
+          const slug = crearSlug(categoria);
+          const productosCategoria = productos.filter((p) => p.categoria === categoria);
+          return (
+            <li>
+              <a class="categoria" href={urlSitio(`/categoria/${slug}`)}>{categoria}</a>
+              <ul>
+                {productosCategoria.map((producto) => (
+                  <li><a href={urlSitio(`/producto/${producto.id}`)}>{producto.nombre}</a><span>${producto.precio.toFixed(2)}</span></li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
+      <h2>Artesanos</h2>
+      <ul class="lista-artesanos">
+        {artesanos.map((artesano) => (
+          <li><a href={urlSitio(`/artesano/${artesano.slug}`)}>{artesano.nombre}</a><span>{artesano.ciudad} · {artesano.especialidad}</span></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .pagina-mapa { padding:24px; max-width:1100px; margin:0 auto; }
+  .intro { background:#f0e7da; padding:34px 20px; text-align:center; border-radius:17px; margin-bottom:25px; }
+  .intro span { font-size:.78rem; font-weight:800; letter-spacing:1.5px; color:#b43b16; }
+  h1 { margin:8px 0; color:#171717; font-size:clamp(2rem,5vw,3rem); }
+  .intro p { color:#555; }
+  h2 { color:#171717; margin:25px 0 12px; }
+  ul { padding-left:24px; }
+  .lista-principal { display:flex; flex-wrap:wrap; gap:12px 25px; padding:0; list-style:none; }
+  a { color:#9f3716; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .categorias > li { margin:12px 0; }
+  .categoria { font-weight:800; font-size:1.08rem; }
+  .categorias ul { margin-top:7px; }
+  .categorias ul li { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; max-width:600px; padding:5px 0; }
+  .categorias ul li span { color:#6d6258; font-weight:700; }
+  .lista-artesanos { display:grid; gap:9px; }
+  .lista-artesanos li { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; max-width:850px; padding:5px 0; }
+  .lista-artesanos a { font-weight:800; }
+  .lista-artesanos span { color:#6d6258; }
+</style>

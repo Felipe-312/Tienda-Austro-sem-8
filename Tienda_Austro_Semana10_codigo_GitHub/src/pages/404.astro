@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { categorias, crearSlug } from "../data/productos.js";
+import { urlSitio } from "../data/navegacion.js";
+---
+
+<Layout titulo="Página no encontrada" descripcion="La página que buscas no existe en Tienda Austro">
+  <section class="no-encontrada">
+    <p class="codigo">404</p>
+    <h1>Esta página se perdió en el camino</h1>
+    <p>Puede que el enlace esté mal escrito o que el producto ya no exista. Prueba con uno de estos caminos:</p>
+    <div class="caminos"><a class="boton" href={urlSitio("/")}>Ir al inicio</a><a class="boton claro" href={urlSitio("/productos")}>Ver el catálogo</a></div>
+    <h2>O explora una categoría</h2>
+    <ul>{categorias.map((categoria) => <li><a href={urlSitio(`/categoria/${crearSlug(categoria)}`)}>{categoria}</a></li>)}</ul>
+  </section>
+</Layout>
+
+<style>
+  .no-encontrada { max-width:850px; margin:0 auto; padding:55px 24px; text-align:center; }
+  .codigo { margin:0; color:#e8490b; font-size:clamp(4rem,14vw,8rem); font-weight:900; line-height:1; }
+  h1 { color:#171717; font-size:clamp(2rem,5vw,3rem); }
+  .no-encontrada > p:not(.codigo) { color:#555; line-height:1.6; }
+  .caminos { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:24px 0 35px; }
+  .boton { padding:12px 20px; border-radius:25px; background:#e8490b; color:#fff; text-decoration:none; font-weight:700; }
+  .boton.claro { background:#f0e7da; color:#713b16; }
+  ul { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px; padding:0; list-style:none; }
+  ul a { color:#9f3716; }
+</style>

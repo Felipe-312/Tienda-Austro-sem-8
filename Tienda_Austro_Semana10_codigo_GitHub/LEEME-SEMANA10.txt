@@ -1,0 +1,7 @@
+TIENDA AUSTRO · SEMANA 10
+
+Abre esta carpeta en Visual Studio Code. La carpeta raíz del proyecto es la que contiene package.json, astro.config.mjs, src y public.
+
+Consulta docs/SEMANA10_GUIA.md para instrucciones, rutas de prueba y evidencias.
+
+No subas node_modules. El paquete conserva los 9 productos y 6 categorías que ya existían en Semana 9.

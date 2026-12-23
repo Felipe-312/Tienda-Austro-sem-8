@@ -1,0 +1,68 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, crearSlug } from "../../data/productos.js";
+import { urlSitio } from "../../data/navegacion.js";
+
+export function getStaticPaths() {
+  return productos.map((producto, i) => ({
+    params: { id: String(producto.id) },
+    props: { producto, anterior: productos[i - 1] ?? null, siguiente: productos[i + 1] ?? null },
+  }));
+}
+
+const { producto, anterior, siguiente } = Astro.props;
+const slugCategoria = crearSlug(producto.categoria);
+const sinIva = producto.precio / 1.15;
+const relacionados = productos
+  .filter((p) => p.id !== producto.id)
+  .sort((a, b) => Number(b.categoria === producto.categoria) - Number(a.categoria === producto.categoria))
+  .slice(0, 3);
+---
+
+<Layout titulo={producto.nombre} descripcion={producto.descripcion}>
+  <div class="pagina-producto">
+    <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos", href: "/productos" }, { texto: producto.categoria, href: `/categoria/${slugCategoria}` }, { texto: producto.nombre }]} />
+    <article class="detalle">
+      <div class="imagen"><img src={producto.imagen} alt={producto.nombre} width="600" height="450" /></div>
+      <div class="info">
+        <a class="etiqueta" href={urlSitio(`/categoria/${slugCategoria}`)}>{producto.categoria}</a>
+        <h1>{producto.nombre}</h1>
+        <p>{producto.descripcion}</p>
+        <p class="precio">${producto.precio.toFixed(2)}</p>
+        <p class="nota">Subtotal sin IVA: ${sinIva.toFixed(2)} · IVA 15 % referencial incluido.</p>
+        <a class="boton" href={urlSitio("/contacto")}>Consultar este producto</a>
+      </div>
+    </article>
+    <nav class="anterior-siguiente" aria-label="Navegación entre productos">
+      {anterior ? <a href={urlSitio(`/producto/${anterior.id}`)} rel="prev"><span>← Anterior</span><strong>{anterior.nombre}</strong></a> : <span />}
+      {siguiente ? <a class="derecha" href={urlSitio(`/producto/${siguiente.id}`)} rel="next"><span>Siguiente →</span><strong>{siguiente.nombre}</strong></a> : <span />}
+    </nav>
+    <section class="relacionados">
+      <h2>Te puede interesar</h2>
+      <div class="grilla">{relacionados.map((p) => <ProductCard {...p} />)}</div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .pagina-producto { padding:24px; min-width:0; }
+  .detalle { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:32px; padding:26px; background:#fffdf9; border:1px solid #e5ded5; border-radius:18px; }
+  .imagen { background:#f7f1e8; border-radius:14px; padding:12px; min-width:0; }
+  .imagen img { display:block; width:100%; height:340px; object-fit:contain; }
+  .etiqueta { display:inline-block; background:#ffe4bd; color:#713b16; border-radius:20px; padding:5px 12px; font-size:.85rem; font-weight:700; text-decoration:none; }
+  h1 { color:#171717; font-size:clamp(2rem,4vw,3rem); margin:13px 0; }
+  .info > p { color:#555; line-height:1.6; }
+  .precio { color:#b52d19 !important; font-size:2rem; font-weight:800; margin-bottom:0; }
+  .nota { font-size:.88rem; }
+  .boton { display:inline-block; margin-top:10px; background:#e8490b; color:white; padding:12px 19px; border-radius:25px; text-decoration:none; font-weight:700; }
+  .anterior-siguiente { display:flex; justify-content:space-between; gap:14px; margin:24px 0; }
+  .anterior-siguiente a { display:flex; flex-direction:column; gap:5px; max-width:48%; padding:13px 16px; border:1px solid #e5ded5; border-radius:12px; color:#222; text-decoration:none; background:#fffdf9; }
+  .anterior-siguiente a span { color:#b43b16; font-size:.85rem; font-weight:700; }
+  .derecha { margin-left:auto; text-align:right; }
+  .relacionados { margin-top:34px; }
+  .relacionados h2 { color:#171717; }
+  .grilla { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  @media(max-width:760px) { .pagina-producto { padding:18px 13px; } .detalle { grid-template-columns:minmax(0,1fr); padding:15px; gap:18px; } .imagen img { height:230px; } .grilla { grid-template-columns:minmax(0,1fr); } }
+</style>

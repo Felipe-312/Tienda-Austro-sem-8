@@ -1,0 +1,9 @@
+REFERENCIAS PARA EL INFORME (formato IEEE)
+
+[1] Astro, “Routing,” Astro Documentation. [En línea]. Disponible: https://docs.astro.build/en/guides/routing/. [Consultado: 16-dic-2026].
+[2] Astro, “Dynamic Routes,” Astro Documentation. [En línea]. Disponible: https://docs.astro.build/en/guides/routing/#dynamic-routes. [Consultado: 16-dic-2026].
+[3] MDN Web Docs, “ARIA: aria-current attribute,” Mozilla. [En línea]. Disponible: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current. [Consultado: 16-dic-2026].
+[4] MDN Web Docs, “CSS Grid Layout,” Mozilla. [En línea]. Disponible: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout. [Consultado: 16-dic-2026].
+[5] Vercel, “Deploying Astro with Vercel,” Vercel Documentation. [En línea]. Disponible: https://vercel.com/docs/frameworks/frontend/astro. [Consultado: 16-dic-2026].
+
+Nota: consulta estas páginas y utiliza únicamente las que cites efectivamente en tu informe.
