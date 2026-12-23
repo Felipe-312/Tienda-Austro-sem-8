@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Migas from '../../components/Migas.astro';
+import { artesanos } from '../../data/artesanos.js';
+import { urlSitio } from '../../data/navegacion.js';
+
+export function getStaticPaths() {
+  return artesanos.map((artesano) => ({
+    params: { slug: artesano.slug },
+    props: { artesano },
+  }));
+}
+
+const { artesano } = Astro.props;
+const regresoArtesanos = `${urlSitio('/')}#artesanos`;
+---
+
+<Layout titulo={artesano.nombre} descripcion={`${artesano.especialidad} en ${artesano.ciudad}`}>
+  <div class="pagina-artesano">
+    <Migas pasos={[
+      { texto: 'Inicio', href: '/' },
+      { texto: 'Nuestros artesanos', href: '/#artesanos' },
+      { texto: artesano.nombre },
+    ]} />
+    <article class="detalle-artesano">
+      <div class="icono-grande" aria-hidden="true">{artesano.icono}</div>
+      <div class="contenido">
+        <span class="sobrelinea">ARTESANÍA DEL AUSTRO</span>
+        <h1>{artesano.nombre}</h1>
+        <p class="ciudad">{artesano.ciudad}</p>
+        <h2>Especialidad</h2>
+        <p>{artesano.especialidad}</p>
+        <h2>Sobre el taller</h2>
+        <p>{artesano.descripcion}</p>
+        <a class="boton-regreso" href={regresoArtesanos}>← Volver a Nuestros artesanos</a>
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .pagina-artesano { max-width:1100px; margin:0 auto; padding:26px 24px 50px; }
+  .detalle-artesano { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr); gap:32px; align-items:center; padding:32px; background:#fffdf9; border:1px solid #e5ded5; border-radius:18px; }
+  .icono-grande { display:grid; place-items:center; min-height:260px; border-radius:16px; background:#f0e7da; font-size:100px; }
+  .sobrelinea { color:#b43b16; font-size:.78rem; font-weight:800; letter-spacing:1.5px; }
+  h1 { margin:10px 0; color:#171717; font-size:clamp(2rem,5vw,3rem); }
+  h2 { margin:20px 0 6px; color:#171717; font-size:1.2rem; }
+  .contenido p { color:#555; line-height:1.7; }
+  .ciudad { color:#b43b16 !important; font-weight:800; }
+  .boton-regreso { display:inline-block; margin-top:16px; padding:11px 18px; border-radius:25px; background:#e8490b; color:#fff; text-decoration:none; font-weight:700; }
+  .boton-regreso:hover { background:#bd3509; }
+  @media(max-width:700px) { .detalle-artesano { grid-template-columns:minmax(0,1fr); padding:18px; gap:20px; } .icono-grande { min-height:170px; font-size:76px; } .pagina-artesano { padding:18px 13px 35px; } }
+</style>
