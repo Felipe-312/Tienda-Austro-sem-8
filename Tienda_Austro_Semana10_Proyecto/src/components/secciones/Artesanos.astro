@@ -1,92 +1,40 @@
 ---
-// Talleres de ejemplo para representar oficios artesanales del Austro.
-const talleres = [
-  {
-    nombre: 'Taller textil del Austro',
-    ciudad: 'Gualaceo',
-    especialidad: 'Macanas, tejidos e ikat',
-    icono: '🧶',
-  },
-  {
-    nombre: 'Taller de filigrana',
-    ciudad: 'Chordeleg',
-    especialidad: 'Joyería artesanal',
-    icono: '✨',
-  },
-  {
-    nombre: 'Taller de cerámica',
-    ciudad: 'Cuenca',
-    especialidad: 'Cerámica decorativa y utilitaria',
-    icono: '🏺',
-  },
-];
+import { artesanos } from '../../data/artesanos.js';
+import { urlSitio } from '../../data/navegacion.js';
 ---
 
-<section class="seccion-artesanos" aria-labelledby="titulo-artesanos">
+<section class="seccion-artesanos" id="artesanos" aria-labelledby="titulo-artesanos">
   <div class="encabezado-seccion">
     <span class="sobrelinea">TRABAJO Y TRADICIÓN LOCAL</span>
     <h2 id="titulo-artesanos">Nuestros artesanos</h2>
     <p>Conoce algunos oficios que inspiran los productos de Tienda Austro.</p>
   </div>
-
   <div class="grilla-artesanos">
-    {talleres.map((taller) => (
+    {artesanos.map((artesano) => (
       <article class="tarjeta-artesano">
-        <span class="icono" aria-hidden="true">{taller.icono}</span>
-        <h3>{taller.nombre}</h3>
-        <p class="ciudad">{taller.ciudad}</p>
-        <p>{taller.especialidad}</p>
+        <span class="icono" aria-hidden="true">{artesano.icono}</span>
+        <h3>{artesano.nombre}</h3>
+        <p class="ciudad">{artesano.ciudad}</p>
+        <p>{artesano.especialidad}</p>
+        <a class="enlace-artesano" href={urlSitio(`/artesano/${artesano.slug}`)}>Conocer taller →</a>
       </article>
     ))}
   </div>
-  <p class="nota">Talleres representativos utilizados como contenido de ejemplo para este proyecto académico.</p>
 </section>
 
 <style>
-  .seccion-artesanos {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 48px 25px 15px;
-  }
-
-  .encabezado-seccion { text-align: center; margin-bottom: 24px; }
-  .sobrelinea { color: #b43b16; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
-  h2 { color: #171717; font-size: 34px; margin: 8px 0; }
-  .encabezado-seccion > p { color: #5b554f; margin: 0; line-height: 1.5; }
-
-  .grilla-artesanos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .tarjeta-artesano {
-    min-width: 0;
-    background: #fffdf9;
-    border: 1px solid #e5ded5;
-    border-radius: 16px;
-    padding: 25px 20px;
-    text-align: center;
-  }
-
-  .icono {
-    display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    margin: 0 auto 12px;
-    border-radius: 50%;
-    background: #ffe4bd;
-    font-size: 28px;
-  }
-
-  h3 { color: #171717; margin: 8px 0; font-size: 20px; }
-  .ciudad { color: #b43b16; font-weight: bold; margin: 5px 0; }
-  .tarjeta-artesano p:last-child { color: #5b554f; line-height: 1.5; margin-bottom: 0; }
-  .nota { margin: 14px 0 0; text-align: center; color: #777; font-size: 12px; }
-
-  @media (max-width: 750px) {
-    .grilla-artesanos { grid-template-columns: 1fr; }
-    h2 { font-size: 28px; }
-  }
+  .seccion-artesanos { max-width:1320px; margin:0 auto; padding:48px 25px 15px; }
+  .encabezado-seccion { text-align:center; margin-bottom:24px; }
+  .sobrelinea { color:#b43b16; font-size:12px; font-weight:bold; letter-spacing:2px; }
+  h2 { color:#171717; font-size:34px; margin:8px 0; }
+  .encabezado-seccion > p { color:#5b554f; margin:0; line-height:1.5; }
+  .grilla-artesanos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+  .tarjeta-artesano { min-width:0; background:#fffdf9; border:1px solid #e5ded5; border-radius:16px; padding:25px 20px; text-align:center; }
+  .icono { display:grid; place-items:center; width:58px; height:58px; margin:0 auto 12px; border-radius:50%; background:#ffe4bd; font-size:28px; }
+  h3 { color:#171717; margin:8px 0; font-size:20px; }
+  .ciudad { color:#b43b16; font-weight:bold; margin:5px 0; }
+  .tarjeta-artesano p:not(.ciudad) { color:#5b554f; line-height:1.5; }
+  .enlace-artesano { display:inline-block; margin-top:10px; color:#a63b16; font-weight:800; text-decoration:none; }
+  .enlace-artesano:hover { text-decoration:underline; }
+  @media(max-width:750px) { .grilla-artesanos { grid-template-columns:1fr; } h2 { font-size:28px; } }
 </style>
