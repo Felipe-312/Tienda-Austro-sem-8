@@ -3,12 +3,13 @@ import Layout from "../layouts/Layout.astro";
 import Migas from "../components/Migas.astro";
 import { menuPrincipal, urlSitio } from "../data/navegacion.js";
 import { productos, categorias, crearSlug } from "../data/productos.js";
+import { artesanos } from "../data/artesanos.js";
 ---
 
 <Layout titulo="Mapa del sitio" descripcion="Mapa de navegación de Tienda Austro">
   <div class="pagina-mapa">
     <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }]} />
-    <header class="intro"><span>NAVEGACIÓN</span><h1>Mapa del sitio</h1><p>Encuentra las páginas, categorías y productos de Tienda Austro.</p></header>
+    <header class="intro"><span>NAVEGACIÓN</span><h1>Mapa del sitio</h1><p>Encuentra las páginas, categorías, productos y talleres de Tienda Austro.</p></header>
     <section class="mapa" aria-label="Estructura de páginas">
       <h2>Páginas principales</h2>
       <ul class="lista-principal">
@@ -31,6 +32,12 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
           );
         })}
       </ul>
+      <h2>Nuestros artesanos</h2>
+      <ul class="lista-artesanos">
+        {artesanos.map((artesano) => (
+          <li><a href={urlSitio(`/artesano/${artesano.slug}`)}>{artesano.nombre} — {artesano.ciudad}</a></li>
+        ))}
+      </ul>
     </section>
   </div>
 </Layout>
@@ -51,4 +58,5 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
   .categorias ul { margin-top:7px; }
   .categorias ul li { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; max-width:600px; padding:5px 0; }
   .categorias ul li span { color:#6d6258; font-weight:700; }
+  .lista-artesanos li { margin:8px 0; }
 </style>
